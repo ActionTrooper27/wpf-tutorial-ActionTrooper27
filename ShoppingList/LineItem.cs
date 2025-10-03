@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ShoppingList
+{
+    /// <summary>
+    /// A class representing an item on a shopping list, 
+    /// with a quantity and a flag to indicate if it has
+    /// been found yet while shopping at the store.
+    /// </summary>
+    public class LineItem
+    {
+        /// <summary>
+        /// The name of the item needed
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// The quantity of the item needed
+        /// </summary>
+        public uint Quantity { get; set; }
+
+        /// <summary>
+        /// If the item has been found
+        /// </summary>
+        public bool IsFound { get; set; }
+    }
+}
