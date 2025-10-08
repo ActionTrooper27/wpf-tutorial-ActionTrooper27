@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,9 +24,13 @@ namespace ShoppingList
         public MainWindow()
         {
             InitializeComponent();
-            this.DataContext = new List<LineItem>();
+            this.DataContext = new ObservableCollection<LineItem>();
 
-            ((List<LineItem>)this.DataContext).Add(new LineItem() { Name = "Eggs"});
+            if(this.DataContext is ICollection<LineItem> list)
+            {
+                list.Add(new LineItem() { Name = "Eggs" });
+            }
+            
         }
     }
 }

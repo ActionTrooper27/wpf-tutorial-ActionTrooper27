@@ -24,5 +24,23 @@ namespace ShoppingList
         {
             InitializeComponent();
         }
+        //With an event listener, we always have an object
+        /// <summary>
+        /// Handles the button click event adding a new item to our list
+        /// </summary>
+        /// <param name="sender">sender of this event</param>
+        /// <param name="e">metadata</param>
+        public void AddItemClick(object sender, RoutedEventArgs e)
+        {
+            var item = new LineItem()
+            {
+                Name = Input.Text
+            };
+
+            if (DataContext is ICollection<LineItem> list)
+            {
+                list.Add(item);
+            }
+        }
     }
 }
