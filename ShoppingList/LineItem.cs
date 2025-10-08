@@ -27,5 +27,18 @@ namespace ShoppingList
         /// If the item has been found
         /// </summary>
         public bool IsFound { get; set; }
+
+        /// <summary>
+        /// Overriding ToString
+        /// </summary>
+        /// <returns>The item's name</returns>
+        public override string ToString()
+        {
+            // Base means "I want to invoke a method on the base class"
+            // "Pass-through"
+            //return base.ToString();
+
+            return Name;
+        }
     }
 }

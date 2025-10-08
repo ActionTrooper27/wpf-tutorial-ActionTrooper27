@@ -23,6 +23,9 @@ namespace ShoppingList
         public MainWindow()
         {
             InitializeComponent();
+            this.DataContext = new List<LineItem>();
+
+            ((List<LineItem>)this.DataContext).Add(new LineItem() { Name = "Eggs"});
         }
     }
 }
