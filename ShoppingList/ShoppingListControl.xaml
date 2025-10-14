@@ -7,8 +7,22 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="300">
     <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+            <TextBlock Text="Items to Find:"/>
+            <TextBlock Text="{Binding Path=NotFoundItemCount}"/>
+        </StackPanel>
         <Button DockPanel.Dock="Bottom" Click="AddItemClick">Add To List</Button>
         <TextBox DockPanel.Dock="Bottom"  Name="Input"/>
         <ListView ItemsSource="{Binding}"/>
+        <ListView ItemsSource="{Binding}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <CheckBox IsChecked="{Binding Path=IsChecked}"/>
+                        <TextBlock Text="{Binding Path=ItemName}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
     </DockPanel>
 </UserControl>

@@ -24,7 +24,7 @@ namespace ShoppingList
         public MainWindow()
         {
             InitializeComponent();
-            this.DataContext = new ObservableCollection<LineItem>();
+            this.DataContext = new ShoppingListItems();
 
             if(this.DataContext is ICollection<LineItem> list)
             {
